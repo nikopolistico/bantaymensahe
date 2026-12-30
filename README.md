@@ -16,6 +16,7 @@ Phone (Wi-Fi) --HTTPS 443--> Nginx --HTTP 8000--> FastAPI app --5432--> PostgreS
 4. [Git: what not to commit](#git-safety)
 5. [Troubleshooting](#troubleshooting)
 6. [Privacy](#privacy)
+7. [Data credit](#data-credit)
 
 > 💡 Run every command from the project folder (the one with this README) unless a step says otherwise.
 
@@ -25,7 +26,7 @@ Phone (Wi-Fi) --HTTPS 443--> Nginx --HTTP 8000--> FastAPI app --5432--> PostgreS
 | Folder | What is inside |
 |---|---|
 | `app/` | Web app and REST API (`main.py`), PII masking (`masking.py`), warning-sign rules and advice (`indicators.py`), model loading (`model.py`), database tables (`db.py`), web page in NiceGUI (`ui.py`), font (`static/`) |
-| `train/` | `train.py` (TF-IDF models and rules baseline), `transformer_colab.ipynb` (XLM-RoBERTa in Google Colab) |
+| `train/` | `train.py` (TF-IDF models and rules baseline), `transformer_colab.ipynb` (XLM-RoBERTa in Google Colab; future work, not used in the paper) |
 | `deploy/` | `docker-compose.yml`, `nginx/nginx.conf`, `.env.example`, `make-cert.sh`, firewall scripts |
 | `tests/` | `test_app.py` (unit and API tests), `load_test.py` (response time and throughput) |
 | `data/` | Put `messages.csv` here (not shared, not committed) |
@@ -58,7 +59,7 @@ Phone (Wi-Fi) --HTTPS 443--> Nginx --HTTP 8000--> FastAPI app --5432--> PostgreS
    python train/train.py data/messages.csv
    ```
    This writes `models/model.joblib` and, in `results/`: `results.json`, `misclassified.csv`, `train_split.csv`, `test_split.csv`.
-3. Optional transformer comparison: open `train/transformer_colab.ipynb` in Google Colab (T4 GPU), upload the two split files, run all cells, and save the printed JSON as `results/transformer_results.json`.
+3. **Future work, not used in the paper:** optional transformer comparison. To try it, open `train/transformer_colab.ipynb` in Google Colab (T4 GPU), upload the two split files, run all cells, and save the printed JSON as `results/transformer_results.json`.
 
 <a id="step-3"></a>
 ## ⚙️ Step 3. Configure
@@ -165,3 +166,10 @@ git rm --cached deploy/.env
 
 The app stores only masked text (names, phone numbers, emails, codes, account numbers, and link paths are removed).
 The raw `data/messages.csv` and the collection sheet hold original messages: keep them private and delete them after the study.
+
+<a id="data-credit"></a>
+## 📚 Data credit
+
+Data: Chua, S. L. (2026). *PH spam and marketing SMS*. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). https://github.com/scottleechua/data
+
+Changes made: personal details were masked, and the messages were split into training and test sets. The message CSVs in `results/` include text from this dataset.
