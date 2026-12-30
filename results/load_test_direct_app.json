@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://app:8000/api/check",
+    "requests": 500,
+    "concurrency": 1,
+    "errors": 0,
+    "error_rate_percent": 0.0,
+    "throughput_rps": 28.14,
+    "latency_ms": {
+      "mean": 35.53,
+      "median": 20.75,
+      "p95": 103.1,
+      "max": 1417.15
+    }
+  },
+  {
+    "url": "http://app:8000/api/check",
+    "requests": 500,
+    "concurrency": 10,
+    "errors": 0,
+    "error_rate_percent": 0.0,
+    "throughput_rps": 37.05,
+    "latency_ms": {
+      "mean": 207.96,
+      "median": 151.41,
+      "p95": 428.87,
+      "max": 2912.01
+    }
+  },
+  {
+    "url": "http://app:8000/api/check",
+    "requests": 500,
+    "concurrency": 25,
+    "errors": 0,
+    "error_rate_percent": 0.0,
+    "throughput_rps": 65.15,
+    "latency_ms": {
+      "mean": 377.41,
+      "median": 349.66,
+      "p95": 500.07,
+      "max": 869.05
+    }
+  }
+]

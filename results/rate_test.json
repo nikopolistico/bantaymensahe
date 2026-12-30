@@ -1,0 +1,8 @@
+{
+  "url": "https://192.168.1.16/api/health",
+  "requests": 60,
+  "status_codes": {
+    "200": 21,
+    "503": 39
+  }
+}

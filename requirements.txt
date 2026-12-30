@@ -1,0 +1,10 @@
+fastapi==0.170.1
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.10
+psycopg2-binary==2.9.13
+scikit-learn==1.9.1
+pandas==3.0.5
+joblib==1.6.0
+httpx
+pytest
+nicegui==4.2.0

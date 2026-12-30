@@ -1,0 +1,238 @@
+{
+  "dataset": {
+    "total": 1810,
+    "dropped_invalid_or_duplicate": 359,
+    "by_label": {
+      "legit": 1072,
+      "scam": 738
+    },
+    "by_language": {
+      "en": {
+        "legit": 645,
+        "scam": 385
+      },
+      "mixed": {
+        "legit": 239,
+        "scam": 26
+      },
+      "tl": {
+        "legit": 188,
+        "scam": 327
+      }
+    },
+    "split": {
+      "train": 1448,
+      "test": 362
+    }
+  },
+  "cv_folds": 5,
+  "models": {
+    "Rules only (baseline)": {
+      "cv": null,
+      "test": {
+        "accuracy": 0.7541,
+        "precision": 0.6667,
+        "recall": 0.7891,
+        "f1": 0.7227,
+        "macro_f1": 0.7509,
+        "confusion_matrix": [
+          [
+            157,
+            58
+          ],
+          [
+            31,
+            116
+          ]
+        ],
+        "n": 362
+      }
+    },
+    "Naive Bayes": {
+      "cv": {
+        "accuracy": 0.9772,
+        "precision": 0.9827,
+        "recall": 0.9611,
+        "f1": 0.9718,
+        "macro_f1": 0.9763,
+        "confusion_matrix": [
+          [
+            847,
+            10
+          ],
+          [
+            23,
+            568
+          ]
+        ],
+        "n": 1448
+      },
+      "test": {
+        "accuracy": 0.9834,
+        "precision": 0.993,
+        "recall": 0.966,
+        "f1": 0.9793,
+        "macro_f1": 0.9827,
+        "confusion_matrix": [
+          [
+            214,
+            1
+          ],
+          [
+            5,
+            142
+          ]
+        ],
+        "n": 362
+      }
+    },
+    "Logistic Regression": {
+      "cv": {
+        "accuracy": 0.9827,
+        "precision": 0.9829,
+        "recall": 0.9746,
+        "f1": 0.9788,
+        "macro_f1": 0.9821,
+        "confusion_matrix": [
+          [
+            847,
+            10
+          ],
+          [
+            15,
+            576
+          ]
+        ],
+        "n": 1448
+      },
+      "test": {
+        "accuracy": 0.989,
+        "precision": 0.9931,
+        "recall": 0.9796,
+        "f1": 0.9863,
+        "macro_f1": 0.9885,
+        "confusion_matrix": [
+          [
+            214,
+            1
+          ],
+          [
+            3,
+            144
+          ]
+        ],
+        "n": 362
+      }
+    },
+    "Linear SVM": {
+      "cv": {
+        "accuracy": 0.982,
+        "precision": 0.9846,
+        "recall": 0.9712,
+        "f1": 0.9779,
+        "macro_f1": 0.9814,
+        "confusion_matrix": [
+          [
+            848,
+            9
+          ],
+          [
+            17,
+            574
+          ]
+        ],
+        "n": 1448
+      },
+      "test": {
+        "accuracy": 0.9917,
+        "precision": 1.0,
+        "recall": 0.9796,
+        "f1": 0.9897,
+        "macro_f1": 0.9914,
+        "confusion_matrix": [
+          [
+            215,
+            0
+          ],
+          [
+            3,
+            144
+          ]
+        ],
+        "n": 362
+      }
+    }
+  },
+  "selected_model": "Logistic Regression",
+  "selected_by_language": {
+    "en": {
+      "accuracy": 0.9854,
+      "precision": 1.0,
+      "recall": 0.961,
+      "f1": 0.9801,
+      "macro_f1": 0.9843,
+      "confusion_matrix": [
+        [
+          129,
+          0
+        ],
+        [
+          3,
+          74
+        ]
+      ],
+      "n": 206
+    },
+    "mixed": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "n": 53
+    },
+    "tl": {
+      "accuracy": 0.9903,
+      "precision": 0.9848,
+      "recall": 1.0,
+      "f1": 0.9924,
+      "macro_f1": 0.9895,
+      "confusion_matrix": [
+        [
+          37,
+          1
+        ],
+        [
+          0,
+          65
+        ]
+      ],
+      "n": 103
+    }
+  },
+  "explanation_coverage": {
+    "scam_messages_in_test": 147,
+    "with_at_least_one_warning_sign": 116
+  },
+  "warning_sign_frequency_in_scam_messages": {
+    "PRIZE": 351,
+    "SUSPICIOUS_LINK": 266,
+    "MONEY_REQUEST": 130,
+    "URGENCY": 33,
+    "JOB_EASY_MONEY": 25,
+    "OTP_REQUEST": 25,
+    "ACCOUNT_THREAT": 25,
+    "PERSONAL_INFO": 1
+  },
+  "model_version": "tfidf-202612290915"
+}

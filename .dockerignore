@@ -1,0 +1,8 @@
+.venv/
+data/
+results/
+.playwright-mcp/
+.pytest_cache/
+*.db
+__pycache__/
+deploy/

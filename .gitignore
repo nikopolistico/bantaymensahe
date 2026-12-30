@@ -1,0 +1,9 @@
+deploy/.env
+deploy/certs/*
+data/
+*.db
+__pycache__/
+.env
+*.key
+*.pem
+.venv/

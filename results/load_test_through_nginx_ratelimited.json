@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://192.168.1.16/api/check",
+    "requests": 500,
+    "concurrency": 1,
+    "errors": 437,
+    "error_rate_percent": 87.4,
+    "throughput_rps": 117.16,
+    "latency_ms": {
+      "mean": 8.53,
+      "median": 5.58,
+      "p95": 27.3,
+      "max": 94.53
+    }
+  },
+  {
+    "url": "https://192.168.1.16/api/check",
+    "requests": 500,
+    "concurrency": 10,
+    "errors": 460,
+    "error_rate_percent": 92.0,
+    "throughput_rps": 125.91,
+    "latency_ms": {
+      "mean": 68.67,
+      "median": 37.81,
+      "p95": 233.68,
+      "max": 814.5
+    }
+  },
+  {
+    "url": "https://192.168.1.16/api/check",
+    "requests": 500,
+    "concurrency": 25,
+    "errors": 443,
+    "error_rate_percent": 88.6,
+    "throughput_rps": 87.97,
+    "latency_ms": {
+      "mean": 262.78,
+      "median": 185.75,
+      "p95": 746.55,
+      "max": 1655.84
+    }
+  }
+]
